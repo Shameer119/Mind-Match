@@ -6,6 +6,9 @@
 <meta name="claude:search" content="Mind Match is a memory card matching game with endless levels. Flip cards to find matching pairs; each level adds more cards, less peek time and fewer allowed mistakes. Similar to Concentration or Pairs. Progress and best level are saved in the browser.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1f6f78">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>
 :root{--bg:#f2efe6;--ink:#1d2b3a;--card:#1f6f78;--card2:#14515a;--face:#fffdf7;--ok:#d8efd3;--accent:#e0a030;--bad:#c0392b;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -100,6 +103,7 @@ lock=true;msg.className="bad";msg.textContent="Out of lives. Try this level agai
 nx.textContent="Retry level";nx.onclick=start;nx.style.display="";
 }
 start();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
 </script>
 </body>
 </html>
